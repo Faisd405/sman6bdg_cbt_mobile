@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sman6bdg_cbt_mobile/screen/home.dart';
+import 'package:sman6bdg_cbt_mobile/themes/light_theme.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,9 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'SMAN 6 BANDUNG CBT APPLICATION',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: lightTheme,
       home: const Home(),
     );
   }
