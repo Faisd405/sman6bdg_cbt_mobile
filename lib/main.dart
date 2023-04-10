@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sman6bdg_cbt_mobile/screen/home.dart';
+import 'package:sman6bdg_cbt_mobile/screens/landing_page.dart';
+import 'package:sman6bdg_cbt_mobile/screens/login.dart';
 import 'package:sman6bdg_cbt_mobile/themes/light_theme.dart';
 
 void main() {
@@ -15,7 +16,11 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'SMAN 6 BANDUNG CBT APPLICATION',
       theme: lightTheme,
-      home: const Home(),
+      home: const LandingPage(),
+      routes: {
+        LandingPage.routeName: (context) => const LandingPage(),
+        Login.routeName: (context) => const Login(),
+      },
     );
   }
 }
