@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sman6bdg_cbt_mobile/screens/landing_page.dart';
-import 'package:sman6bdg_cbt_mobile/screens/login.dart';
+import 'package:sman6bdg_cbt_mobile/screens/login_screen.dart';
 import 'package:sman6bdg_cbt_mobile/themes/light_theme.dart';
 
 void main() {
@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
       home: const LandingPage(),
       routes: {
         LandingPage.routeName: (context) => const LandingPage(),
-        Login.routeName: (context) => const Login(),
+        LoginScreen.routeName: (context) => const LoginScreen(),
       },
     );
   }

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sman6bdg_cbt_mobile/screens/login.dart';
+import 'package:sman6bdg_cbt_mobile/screens/login_screen.dart';
 
 class LandingPage extends StatelessWidget {
   static const String routeName = '/landing_page';
@@ -27,7 +27,8 @@ class LandingPage extends StatelessWidget {
             const SizedBox(height: 16),
             SizedBox(
               child: ElevatedButton(
-                onPressed: () => Navigator.pushNamed(context, Login.routeName),
+                onPressed: () =>
+                    Navigator.pushNamed(context, LoginScreen.routeName),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 48,
