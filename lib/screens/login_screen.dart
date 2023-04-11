@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:sman6bdg_cbt_mobile/widgets/appbar_leading.dart';
+import 'package:provider/provider.dart';
+import '../model/http_exception.dart';
+import '../providers/auth.dart';
+import '../widgets/appbar_leading.dart';
 
 class LoginScreen extends StatefulWidget {
   static const String routeName = '/login';
@@ -10,9 +13,51 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends State<LoginScreen>
+    with SingleTickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
+  final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
+
+  bool _isLoading = false;
+
+  Future<void> _submit() async {
+    final scaffold = ScaffoldMessenger.of(context);
+
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    _formKey.currentState!.save();
+
+    try {
+      await Provider.of<Auth>(context, listen: false)
+          .login(_usernameController.text, _passwordController.text);
+
+      if (context.mounted) {
+        Navigator.pop(context);
+      }
+    } on HttpException catch (e) {
+      scaffold.showSnackBar(
+        SnackBar(
+          content: Text(e.toString().split(':').last),
+        ),
+      );
+    } catch (e) {
+      scaffold.showSnackBar(
+        SnackBar(
+          content: Text(e.toString().split(':').last),
+        ),
+      );
+    }
+    setState(() {
+      _isLoading = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +93,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     TextFormField(
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Invalid username!';
+                          return 'Username kosong!';
                         }
                         return null;
                       },
+                      enabled: !_isLoading,
                       keyboardType: TextInputType.name,
                       textInputAction: TextInputAction.next,
+                      controller: _usernameController,
                       decoration: InputDecoration(
                         hintText: 'Username',
                         filled: true,
@@ -69,10 +116,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     TextFormField(
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Invalid Password';
+                          return 'Password kosong!';
+                        }
+                        if (value.length < 8) {
+                          return 'Password minimal 8 karakter!';
                         }
                         return null;
                       },
+                      enabled: !_isLoading,
                       controller: _passwordController,
                       obscureText: true,
                       decoration: InputDecoration(
@@ -93,8 +144,26 @@ class _LoginScreenState extends State<LoginScreen> {
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
-                        onPressed: () {},
-                        child: const Text('Login'),
+                        onPressed: _isLoading
+                            ? null
+                            : () {
+                                _submit();
+                              },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (_isLoading)
+                              const SizedBox(
+                                width: 10,
+                                height: 10,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            else
+                              const Text('Login'),
+                          ],
+                        ),
                       ),
                     )
                   ],
