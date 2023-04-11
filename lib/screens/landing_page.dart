@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sman6bdg_cbt_mobile/screens/login_screen.dart';
+import 'login_screen.dart';
 
 class LandingPage extends StatelessWidget {
   static const String routeName = '/landing_page';
