@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:sman6bdg_cbt_mobile/screens/landing_page.dart';
-import 'package:sman6bdg_cbt_mobile/screens/login.dart';
-import 'package:sman6bdg_cbt_mobile/themes/light_theme.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:provider/provider.dart';
 
-void main() {
+import 'providers/auth.dart';
+import 'screens/home.dart';
+import 'screens/landing_page.dart';
+import 'screens/login_screen.dart';
+import 'screens/splash_screen.dart';
+import 'themes/light_theme.dart';
+
+void main() async {
+  await dotenv.load(fileName: ".env");
   runApp(const MyApp());
 }
 
@@ -12,15 +19,24 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'SMAN 6 BANDUNG CBT APPLICATION',
-      theme: lightTheme,
-      home: const LandingPage(),
-      routes: {
-        LandingPage.routeName: (context) => const LandingPage(),
-        Login.routeName: (context) => const Login(),
-      },
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (context) => Auth(),
+        ),
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'SMAN 6 BANDUNG CBT APPLICATION',
+        theme: lightTheme,
+        home: const SplashScreen(),
+        routes: {
+          Home.routeName: (context) => const Home(),
+          SplashScreen.routeName: (context) => const SplashScreen(),
+          LandingPage.routeName: (context) => const LandingPage(),
+          LoginScreen.routeName: (context) => const LoginScreen(),
+        },
+      ),
     );
   }
 }
