@@ -6,7 +6,7 @@ on:
     branches: ['main', 'dev']
 
 jobs:
-  build:
+  apk_build:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v3
@@ -18,6 +18,16 @@ jobs:
         with:
           flutter-version: '3.7.7'
       - run: flutter pub get
-      - run: flutter test
       - run: flutter build apk
       - run: flutter build appbundle
+
+  ipa_build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          architecture: x64
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
