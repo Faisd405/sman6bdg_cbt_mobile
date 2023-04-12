@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../providers/auth.dart';
+import 'landing_page.dart';
 
 class Home extends StatelessWidget {
   static const String routeName = '/home';
@@ -25,6 +27,8 @@ class Home extends StatelessWidget {
             TextButton(
               onPressed: () {
                 Provider.of<Auth>(context, listen: false).logout();
+                Navigator.of(context).pushNamedAndRemoveUntil(
+                    LandingPage.routeName, (route) => false);
               },
               child: const Text('Logout'),
             )

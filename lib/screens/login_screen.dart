@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../model/http_exception.dart';
 import '../providers/auth.dart';
 import '../widgets/appbar_leading.dart';
+import 'home.dart';
 
 class LoginScreen extends StatefulWidget {
   static const String routeName = '/login';
@@ -39,7 +41,8 @@ class _LoginScreenState extends State<LoginScreen>
           .login(_usernameController.text, _passwordController.text);
 
       if (context.mounted) {
-        Navigator.pop(context);
+        Navigator.of(context)
+            .pushNamedAndRemoveUntil(Home.routeName, (route) => false);
       }
     } on HttpException catch (e) {
       scaffold.showSnackBar(
@@ -93,7 +96,7 @@ class _LoginScreenState extends State<LoginScreen>
                     TextFormField(
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Username kosong!';
+                          return 'E-mail atau Username kosong!';
                         }
                         return null;
                       },
@@ -102,7 +105,7 @@ class _LoginScreenState extends State<LoginScreen>
                       textInputAction: TextInputAction.next,
                       controller: _usernameController,
                       decoration: InputDecoration(
-                        hintText: 'Username',
+                        hintText: 'E-mail atau Username',
                         filled: true,
                         fillColor: Theme.of(context).cardTheme.color,
                         contentPadding: const EdgeInsets.all(16),

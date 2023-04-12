@@ -54,10 +54,10 @@ class Auth with ChangeNotifier {
     }
   }
 
-  Future<bool> tryAutoLogin() async {
+  Future<void> tryAutoLogin() async {
     final prefs = await SharedPreferences.getInstance();
 
-    if (!prefs.containsKey('userData')) return false;
+    if (!prefs.containsKey('userData')) return;
 
     final userData =
         jsonDecode(prefs.getString('userData')!) as Map<String, dynamic>;
@@ -65,8 +65,6 @@ class Auth with ChangeNotifier {
     _token = userData['token'];
 
     notifyListeners();
-
-    return true;
   }
 
   Future<void> login(String username, String password) async {
