@@ -12,9 +12,6 @@ class Home extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('SMAN 6 BANDUNG CBT APPLICATION'),
-      ),
       body: SizedBox(
         width: double.infinity,
         child: Column(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
 
+import 'navigations/bottom_nav.dart';
 import 'providers/auth.dart';
 import 'screens/home.dart';
 import 'screens/landing_page.dart';
@@ -31,6 +32,7 @@ class MyApp extends StatelessWidget {
         theme: lightTheme,
         home: const SplashScreen(),
         routes: {
+          BottomNav.routeName: (context) => const BottomNav(),
           Home.routeName: (context) => const Home(),
           SplashScreen.routeName: (context) => const SplashScreen(),
           LandingPage.routeName: (context) => const LandingPage(),
