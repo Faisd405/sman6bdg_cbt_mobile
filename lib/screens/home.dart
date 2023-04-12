@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../providers/auth.dart';
-import 'landing_page.dart';
+import '../widgets/greeting.dart';
 
 class Home extends StatelessWidget {
   static const String routeName = '/home';
@@ -12,22 +10,59 @@ class Home extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SizedBox(
+      body: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 16,
+        ),
         width: double.infinity,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: ListView(
+          physics: const BouncingScrollPhysics(),
           children: [
-            const Text(
-              'rezaa was here 😊',
-              style: TextStyle(fontSize: 20),
+            const SizedBox(height: 32),
+            const Greeting(
+              name: 'Reza Ageng Trihandoko',
+              classroom: 'XII MIPA 1',
             ),
-            TextButton(
-              onPressed: () {
-                Provider.of<Auth>(context, listen: false).logout();
-                Navigator.of(context).pushNamedAndRemoveUntil(
-                    LandingPage.routeName, (route) => false);
-              },
-              child: const Text('Logout'),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              height: 200,
+              child: Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Ujian Mendatang',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 16),
+            ListView.builder(
+              physics: const ClampingScrollPhysics(),
+              shrinkWrap: true,
+              itemCount: 10,
+              itemBuilder: (context, index) => Container(
+                margin: const EdgeInsets.only(bottom: 8),
+                child: ListTile(
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(16),
+                    ),
+                  ),
+                  tileColor: Colors.white,
+                  title: const Text(
+                    'PTS Matematika',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  subtitle: const Text('Senin, 12 April 2021'),
+                  trailing: ElevatedButton(
+                    onPressed: () {},
+                    child: const Text('Mulai'),
+                  ),
+                ),
+              ),
             )
           ],
         ),
