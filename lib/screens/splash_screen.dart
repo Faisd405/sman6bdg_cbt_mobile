@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../navigations/bottom_nav.dart';
 import '../providers/auth.dart';
-import 'home.dart';
 import 'landing_page.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -29,7 +29,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
         if (context.mounted) {
           if (_auth!.isAuth) {
-            Navigator.of(context).pushReplacementNamed(Home.routeName);
+            Navigator.of(context).pushReplacementNamed(BottomNav.routeName);
           } else {
             Navigator.of(context).pushReplacementNamed(LandingPage.routeName);
           }

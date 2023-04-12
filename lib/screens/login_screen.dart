@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../navigations/bottom_nav.dart';
 
 import '../model/http_exception.dart';
 import '../providers/auth.dart';
 import '../widgets/appbar_leading.dart';
-import 'home.dart';
 
 class LoginScreen extends StatefulWidget {
   static const String routeName = '/login';
@@ -42,7 +42,7 @@ class _LoginScreenState extends State<LoginScreen>
 
       if (context.mounted) {
         Navigator.of(context)
-            .pushNamedAndRemoveUntil(Home.routeName, (route) => false);
+            .pushNamedAndRemoveUntil(BottomNav.routeName, (route) => false);
       }
     } on HttpException catch (e) {
       scaffold.showSnackBar(
