@@ -10,10 +10,6 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v3
-      - uses: SpicyPizza/create-envfile@v1.3
-        with:
-          envkey_API_URL: ${{ secrets.API_URL }}
-          fail_on_empty: true
       - uses: actions/setup-java@v2
         with:
           distribution: 'zulu'
@@ -21,6 +17,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+      - run: |
+          echo "${{ secrets.ENV_FILE }}" > .env
       - run: flutter pub get
       - run: flutter build apk
       - run: flutter build appbundle
@@ -29,13 +27,11 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v3
-      - uses: SpicyPizza/create-envfile@v1.3
-        with:
-          envkey_API_URL: ${{ secrets.API_URL }}
-          fail_on_empty: true
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           architecture: x64
+      - run: |
+          echo "${{ secrets.ENV_FILE }}" > .env
       - run: flutter pub get
       - run: flutter build ios --release --no-codesign
