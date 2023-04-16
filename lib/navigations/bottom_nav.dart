@@ -36,7 +36,7 @@ class _BottomNavState extends State<BottomNav> {
     return Scaffold(
       appBar: _selectedScreenIndex != 2
           ? AppBar(
-              title: Text(_screens[0]['title'] as String),
+              title: Text(_screens[_selectedScreenIndex]['title'] as String),
             )
           : null,
       body: _screens[_selectedScreenIndex]['screen'] as Widget,
