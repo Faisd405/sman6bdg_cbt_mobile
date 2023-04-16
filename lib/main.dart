@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
+import 'package:sman6bdg_cbt_mobile/screens/profile_edit_screen.dart';
 
 import 'navigations/bottom_nav.dart';
 import 'providers/auth.dart';
@@ -45,6 +46,7 @@ class MyApp extends StatelessWidget {
           SplashScreen.routeName: (context) => const SplashScreen(),
           LandingPage.routeName: (context) => const LandingPage(),
           LoginScreen.routeName: (context) => const LoginScreen(),
+          ProfileEditScreen.rounteName: (context) => const ProfileEditScreen()
         },
       ),
     );
