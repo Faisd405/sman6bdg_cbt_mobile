@@ -96,7 +96,7 @@ class ProfileScreen extends StatelessWidget {
                                     icon: Icons.location_on_rounded,
                                     title: 'Alamat',
                                     subtitle:
-                                        '${profile.data!.address} ${profile.data!.district}, ${profile.data!.regency} ${profile.data!.province}'
+                                        '${profile.data!.address} ${profile.data!.district}, ${profile.data!.regency} ${profile.data!.province}, ${profile.data!.postalCode}'
                                             .toTitleCase(),
                                   ),
                                 ],
