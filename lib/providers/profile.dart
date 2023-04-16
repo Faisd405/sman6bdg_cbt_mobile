@@ -10,14 +10,15 @@ class ProfileData {
   String email;
   String username;
   String name;
-  String images;
+  String? images;
   String phone;
   String address;
   String postalCode;
   String province;
   String regency;
   String district;
-  String village;
+
+  String classroom;
 
   ProfileData({
     required this.id,
@@ -31,7 +32,7 @@ class ProfileData {
     required this.province,
     required this.regency,
     required this.district,
-    required this.village,
+    required this.classroom,
   });
 }
 
@@ -69,22 +70,20 @@ class Profile with ChangeNotifier {
         email: responseData['data']['user']['email'],
         username: responseData['data']['user']['username'],
         name: responseData['data']['user']['profile']['name'],
-        images: responseData['data']['user']['profile']['images'] ??
-            'assets/images/avatar.png',
+        images: responseData['data']['user']['profile']['images'],
         phone: responseData['data']['user']['profile']['phone'] ??
             'Nomor telepon belum diisi',
         address: responseData['data']['user']['profile']['address'] ??
             'Alamat belum diisi',
         postalCode: responseData['data']['user']['profile']['postal_code'] ??
             'Kode pos belum diisi',
-        province: responseData['data']['user']['profile']['province_id'] ??
+        province: responseData['data']['user']['profile']['province']['name'] ??
             'Provinsi belum diisi',
-        regency: responseData['data']['user']['profile']['regency_id'] ??
+        regency: responseData['data']['user']['profile']['regency']['name'] ??
             'Kota atau Kabupaten belum diisi',
-        district: responseData['data']['user']['profile']['district_id'] ??
+        district: responseData['data']['user']['profile']['district']['name'] ??
             'Kecamatan belum diisi',
-        village: responseData['data']['user']['profile']['village_id'] ??
-            'Kelurahan atau desa belum diisi',
+        classroom: responseData['data']['user']['main_class']['name'],
       );
 
       notifyListeners();
