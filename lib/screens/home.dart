@@ -12,6 +12,16 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Future<void> getProfile() {
+      final profile = Provider.of<Profile>(context);
+
+      if (profile.data == null) {
+        return profile.getProfile();
+      }
+
+      return Future.value();
+    }
+
     return Scaffold(
       body: Consumer<Profile>(builder: (context, profile, child) {
         return Container(
@@ -26,7 +36,7 @@ class Home extends StatelessWidget {
               SizedBox(
                 height: 58,
                 child: FutureBuilder(
-                  future: profile.getProfile(),
+                  future: getProfile(),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return SkeletonParagraph(
