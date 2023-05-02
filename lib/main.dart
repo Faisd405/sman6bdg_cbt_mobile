@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'navigations/bottom_nav.dart';
 import 'providers/auth.dart';
 import 'providers/profile.dart';
+import 'providers/region.dart';
 import 'screens/home.dart';
 import 'screens/landing_page.dart';
 import 'screens/login_screen.dart';
@@ -33,6 +34,10 @@ class MyApp extends StatelessWidget {
             auth.token,
             previous?.data,
           ),
+        ),
+        ChangeNotifierProxyProvider<Auth, Regions>(
+          create: (context) => Regions(null),
+          update: (context, auth, previous) => Regions(auth.token),
         )
       ],
       child: MaterialApp(

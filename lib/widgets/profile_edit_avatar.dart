@@ -15,6 +15,7 @@ class ProfileEditAvatar extends StatelessWidget {
   Future<void> _pickImage(BuildContext context, ImageSource source) async {
     final scaffold = ScaffoldMessenger.of(context);
     PermissionStatus status = await Permission.photos.status;
+
     try {
       if (status.isGranted) {
         await _imagePicker(
@@ -49,14 +50,14 @@ class ProfileEditAvatar extends StatelessWidget {
             width: 128,
             child: AspectRatio(
               aspectRatio: 1,
-              child: _imageUrl != null
-                  ? Image.network(
-                      _imageUrl!,
+              child: _imageFile != null
+                  ? Image.file(
+                      _imageFile!,
                       fit: BoxFit.cover,
                     )
-                  : _imageFile != null
-                      ? Image.file(
-                          _imageFile!,
+                  : _imageUrl != null
+                      ? Image.network(
+                          _imageUrl!,
                           fit: BoxFit.cover,
                         )
                       : Image.asset(

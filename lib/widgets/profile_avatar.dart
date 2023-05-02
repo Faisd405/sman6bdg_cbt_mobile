@@ -1,9 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 class ProfileAvatar extends StatelessWidget {
-  final String? image;
+  final String? _imageUrl;
+  final String? _imageFile;
 
-  const ProfileAvatar({super.key, this.image});
+  const ProfileAvatar(this._imageUrl, this._imageFile, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,9 +32,20 @@ class ProfileAvatar extends StatelessWidget {
                 aspectRatio: 1,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(22),
-                  child: image == null
-                      ? Image.asset('assets/images/avatar.png')
-                      : Image.network(image!),
+                  child: _imageFile != null
+                      ? Image.file(
+                          File(_imageFile!),
+                          fit: BoxFit.cover,
+                        )
+                      : _imageUrl != null
+                          ? Image.network(
+                              _imageUrl!,
+                              fit: BoxFit.cover,
+                            )
+                          : Image.asset(
+                              'assets/images/avatar.png',
+                              fit: BoxFit.cover,
+                            ),
                 ),
               ),
             ),
