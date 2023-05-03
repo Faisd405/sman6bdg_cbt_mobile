@@ -28,6 +28,11 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
 
   ProfileData? _newProfileData;
 
+  final _usernameRegEx =
+      RegExp(r'^(?=.{8,20}$)(?![_.])(?!.*[_.]{2})[a-zA-Z0-9._]+(?<![_.])$');
+  final _emailRegEx = RegExp(
+      r"^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,253}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,253}[a-zA-Z0-9])?)*$");
+
   @override
   void initState() {
     super.initState();
@@ -91,17 +96,20 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     try {
       await Provider.of<Profile>(context, listen: false)
           .updateProfile(_newProfileData!.id.toString(), _newProfileData!);
+
+      if (context.mounted) {
+        Navigator.popUntil(
+          context,
+          (route) => route.settings.name == BottomNav.routeName,
+        );
+      }
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(e.toString().split(': ')[1]),
         ),
       );
-    } finally {
-      Navigator.popUntil(
-        context,
-        (route) => route.settings.name == BottomNav.routeName,
-      );
+      if (context.mounted) Navigator.pop(context);
     }
   }
 
@@ -174,6 +182,10 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Username kosong!';
+                      } else if (value.length < 6) {
+                        return 'Username minimal 6 karakter!';
+                      } else if (!_usernameRegEx.hasMatch(value)) {
+                        return 'Username tidak valid!';
                       }
                       return null;
                     },
@@ -199,6 +211,8 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'E-mail kosong!';
+                      } else if (!_emailRegEx.hasMatch(value)) {
+                        return 'E-mail tidak valid!';
                       }
                       return null;
                     },
