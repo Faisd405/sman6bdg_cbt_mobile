@@ -21,6 +21,7 @@ class Home extends StatelessWidget {
 
       return Future.value();
     }
+
     return Scaffold(
       body: Consumer<Profile>(builder: (context, profile, child) {
         return Container(
@@ -57,7 +58,7 @@ class Home extends StatelessWidget {
                     } else {
                       return Greeting(
                         name: profile.data!.name,
-                        classroom: 'XII MIPA 1',
+                        classroom: profile.data!.classroom!,
                       );
                     }
                   },
