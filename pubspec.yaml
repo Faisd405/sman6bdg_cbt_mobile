@@ -41,6 +41,7 @@ dependencies:
   skeletons: ^0.0.3
   image_picker: ^0.8.7+3
   permission_handler: ^10.2.0
+  device_info_plus: ^8.2.2
 
 dev_dependencies:
   flutter_test:

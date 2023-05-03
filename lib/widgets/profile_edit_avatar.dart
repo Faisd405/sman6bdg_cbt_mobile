@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -14,20 +15,30 @@ class ProfileEditAvatar extends StatelessWidget {
 
   Future<void> _pickImage(BuildContext context, ImageSource source) async {
     final scaffold = ScaffoldMessenger.of(context);
-    PermissionStatus status = await Permission.photos.status;
+
+    Permission permission;
+
+    if (Platform.isAndroid) {
+      final androidInfo = await DeviceInfoPlugin().androidInfo;
+      permission = androidInfo.version.sdkInt <= 32
+          ? Permission.storage
+          : Permission.photos;
+    } else {
+      permission = Permission.photos;
+    }
 
     try {
-      if (status.isGranted) {
+      if (await permission.status.isGranted) {
         await _imagePicker(
           source,
         );
-      } else if (status.isDenied) {
-        if (await Permission.photos.request().isGranted) {
+      } else if (await permission.status.isDenied) {
+        if (await permission.request().isGranted) {
           _imagePicker(
             source,
           );
         }
-      } else if (status.isPermanentlyDenied || status.isLimited) {
+      } else {
         openAppSettings();
       }
     } catch (e) {
