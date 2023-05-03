@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../screens/evaluasi.dart';
 import '../screens/home.dart';
-import '../screens/profil.dart';
+import '../screens/profile_screen.dart';
 
 class BottomNav extends StatefulWidget {
   static const String routeName = '/root';
@@ -25,7 +25,7 @@ class _BottomNavState extends State<BottomNav> {
     },
     {
       'title': 'Profil',
-      'screen': const Profil(),
+      'screen': const ProfileScreen(),
     },
   ];
 
@@ -34,9 +34,11 @@ class _BottomNavState extends State<BottomNav> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_screens[0]['title'] as String),
-      ),
+      appBar: _selectedScreenIndex != 2
+          ? AppBar(
+              title: Text(_screens[_selectedScreenIndex]['title'] as String),
+            )
+          : null,
       body: _screens[_selectedScreenIndex]['screen'] as Widget,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedScreenIndex,

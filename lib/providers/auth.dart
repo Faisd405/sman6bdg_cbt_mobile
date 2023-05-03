@@ -71,12 +71,16 @@ class Auth with ChangeNotifier {
     return _authenticate(username, password);
   }
 
-  void logout() async {
+  void logout(BuildContext context) async {
     final prefs = await SharedPreferences.getInstance();
 
     _token = null;
 
     prefs.remove('userData');
+
+    if (context.mounted) {
+      Navigator.of(context).pushReplacementNamed('/');
+    }
 
     notifyListeners();
   }

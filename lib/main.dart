@@ -5,9 +5,11 @@ import 'package:provider/provider.dart';
 import 'navigations/bottom_nav.dart';
 import 'providers/auth.dart';
 import 'providers/profile.dart';
+import 'providers/region.dart';
 import 'screens/home.dart';
 import 'screens/landing_page.dart';
 import 'screens/login_screen.dart';
+import 'screens/profile_edit_screen.dart';
 import 'screens/splash_screen.dart';
 import 'themes/light_theme.dart';
 
@@ -32,6 +34,10 @@ class MyApp extends StatelessWidget {
             auth.token,
             previous?.data,
           ),
+        ),
+        ChangeNotifierProxyProvider<Auth, Regions>(
+          create: (context) => Regions(null),
+          update: (context, auth, previous) => Regions(auth.token),
         )
       ],
       child: MaterialApp(
@@ -45,6 +51,7 @@ class MyApp extends StatelessWidget {
           SplashScreen.routeName: (context) => const SplashScreen(),
           LandingPage.routeName: (context) => const LandingPage(),
           LoginScreen.routeName: (context) => const LoginScreen(),
+          ProfileEditScreen.rounteName: (context) => const ProfileEditScreen()
         },
       ),
     );
