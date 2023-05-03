@@ -21,7 +21,6 @@ class Home extends StatelessWidget {
 
       return Future.value();
     }
-
     return Scaffold(
       body: Consumer<Profile>(builder: (context, profile, child) {
         return Container(
