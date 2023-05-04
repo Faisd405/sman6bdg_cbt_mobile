@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletons/skeletons.dart';
 
+import '../providers/exams.dart';
 import '../providers/profile.dart';
 import '../widgets/greeting.dart';
 
@@ -22,8 +24,19 @@ class Home extends StatelessWidget {
       return Future.value();
     }
 
+    Future<void> getExams() {
+      final exams = Provider.of<Exams>(context);
+
+      if (exams.data.isEmpty) {
+        return exams.fetchExams();
+      }
+
+      return Future.value();
+    }
+
     return Scaffold(
-      body: Consumer<Profile>(builder: (context, profile, child) {
+      body:
+          Consumer2<Profile, Exams>(builder: (context, profile, exams, child) {
         return Container(
           padding: const EdgeInsets.symmetric(
             horizontal: 16,
@@ -80,31 +93,57 @@ class Home extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 16),
-              ListView.builder(
-                physics: const ClampingScrollPhysics(),
-                shrinkWrap: true,
-                itemCount: 10,
-                itemBuilder: (context, index) => Container(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  child: ListTile(
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(16),
-                      ),
-                    ),
-                    tileColor: Colors.white,
-                    title: const Text(
-                      'PTS Matematika',
-                      style: TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    subtitle: const Text('Senin, 12 April 2021'),
-                    trailing: ElevatedButton(
-                      onPressed: () {},
-                      child: const Text('Mulai'),
-                    ),
-                  ),
-                ),
-              )
+              FutureBuilder(
+                  future: getExams(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return SkeletonParagraph(
+                        style: const SkeletonParagraphStyle(
+                          lineStyle: SkeletonLineStyle(
+                            height: 11,
+                            randomLength: true,
+                          ),
+                          lines: 3,
+                          spacing: 2.5,
+                        ),
+                      );
+                    }
+                    if (snapshot.hasError) {
+                      return Text(
+                        'Error',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      );
+                    } else {
+                      return ListView.builder(
+                        physics: const ClampingScrollPhysics(),
+                        shrinkWrap: true,
+                        itemCount: exams.data.length,
+                        itemBuilder: (context, index) => Container(
+                          margin: const EdgeInsets.only(bottom: 8),
+                          child: ListTile(
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(16),
+                              ),
+                            ),
+                            tileColor: Colors.white,
+                            title: Text(
+                              exams.data[index].name,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w600),
+                            ),
+                            subtitle: Text(
+                              '${DateFormat('dd LLL yyyy hh:mm', 'id_ID').format(DateTime.parse(exams.data[index].startAt))} - ${DateFormat.Hm().format(DateTime.parse(exams.data[index].endAt))}',
+                            ),
+                            trailing: ElevatedButton(
+                              onPressed: () {},
+                              child: const Text('Mulai'),
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                  })
             ],
           ),
         );
