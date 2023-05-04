@@ -76,9 +76,10 @@ class ProfileData {
 
 class Profile with ChangeNotifier {
   String? token;
+  final void Function()? _resetToken;
   ProfileData? _data;
 
-  Profile(this.token, this._data);
+  Profile(this.token, this._resetToken, this._data);
 
   ProfileData? get data {
     return _data;
@@ -98,6 +99,12 @@ class Profile with ChangeNotifier {
       );
 
       final responseData = jsonDecode(response.body);
+
+      if (responseData['success'] == false && response.statusCode == 401) {
+        _resetToken!();
+
+        throw HttpException(responseData['message']);
+      }
 
       if (responseData['success'] == false && response.statusCode != 200) {
         throw HttpException(responseData['message']);
@@ -183,6 +190,12 @@ class Profile with ChangeNotifier {
       http.StreamedResponse response = await request.send();
 
       final responseData = jsonDecode(await response.stream.bytesToString());
+
+      if (responseData['success'] == false && response.statusCode == 401) {
+        _resetToken!();
+
+        throw HttpException(responseData['message']);
+      }
 
       if (responseData['success'] == false && response.statusCode != 200) {
         throw HttpException(responseData['message']);

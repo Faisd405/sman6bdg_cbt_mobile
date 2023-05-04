@@ -149,7 +149,7 @@ class ProfileScreen extends StatelessWidget {
                             child: ElevatedButton.icon(
                               onPressed: () =>
                                   Provider.of<Auth>(context, listen: false)
-                                      .logout(context),
+                                      .logout(),
                               icon: const Icon(Icons.logout_rounded),
                               label: Container(
                                 margin: const EdgeInsets.only(left: 16),

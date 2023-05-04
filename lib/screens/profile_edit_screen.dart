@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
-import '../navigations/bottom_nav.dart';
 import '../providers/profile.dart';
 import '../providers/region.dart';
 import '../utils/show_loading_dialog.dart';
@@ -100,7 +99,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
       if (context.mounted) {
         Navigator.popUntil(
           context,
-          (route) => route.settings.name == BottomNav.routeName,
+          (route) => route.settings.name == '/',
         );
       }
     } catch (e) {

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'navigations/bottom_nav.dart';
 import 'providers/auth.dart';
+import 'providers/exams.dart';
 import 'providers/profile.dart';
 import 'providers/region.dart';
 import 'screens/home.dart';
@@ -29,30 +30,50 @@ class MyApp extends StatelessWidget {
           create: (context) => Auth(),
         ),
         ChangeNotifierProxyProvider<Auth, Profile>(
-          create: (context) => Profile(null, null),
+          create: (context) => Profile(null, null, null),
           update: (context, auth, previous) => Profile(
             auth.token,
+            auth.resetToken,
             previous?.data,
           ),
         ),
         ChangeNotifierProxyProvider<Auth, Regions>(
-          create: (context) => Regions(null),
-          update: (context, auth, previous) => Regions(auth.token),
+          create: (context) => Regions(null, null),
+          update: (context, auth, previous) =>
+              Regions(auth.token, auth.resetToken),
+        ),
+        ChangeNotifierProxyProvider<Auth, Exams>(
+          create: (context) => Exams(null, []),
+          update: (context, auth, previous) =>
+              Exams(auth.token, previous?.data ?? []),
         )
       ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'SMAN 6 BANDUNG CBT APPLICATION',
-        theme: lightTheme,
-        home: const SplashScreen(),
-        routes: {
-          BottomNav.routeName: (context) => const BottomNav(),
-          Home.routeName: (context) => const Home(),
-          SplashScreen.routeName: (context) => const SplashScreen(),
-          LandingPage.routeName: (context) => const LandingPage(),
-          LoginScreen.routeName: (context) => const LoginScreen(),
-          ProfileEditScreen.rounteName: (context) => const ProfileEditScreen()
-        },
+      child: Consumer<Auth>(
+        builder: (context, auth, child) => MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'SMAN 6 BANDUNG CBT APPLICATION',
+          theme: lightTheme,
+          home: auth.isAuth
+              ? const BottomNav()
+              : FutureBuilder(
+                  future: auth.tryAutoLogin(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const SplashScreen();
+                    } else {
+                      return const LoginScreen();
+                    }
+                  },
+                ),
+          routes: {
+            BottomNav.routeName: (context) => const BottomNav(),
+            Home.routeName: (context) => const Home(),
+            SplashScreen.routeName: (context) => const SplashScreen(),
+            LandingPage.routeName: (context) => const LandingPage(),
+            LoginScreen.routeName: (context) => const LoginScreen(),
+            ProfileEditScreen.rounteName: (context) => const ProfileEditScreen()
+          },
+        ),
       ),
     );
   }
