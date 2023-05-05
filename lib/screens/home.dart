@@ -12,28 +12,24 @@ class Home extends StatelessWidget {
 
   const Home({super.key});
 
+  Future<void>? getProfile(BuildContext context) {
+    if (Provider.of<Profile>(context).data == null) {
+      return Provider.of<Profile>(context, listen: false).getProfile();
+    }
+
+    return null;
+  }
+
+  Future<void>? getExams(BuildContext context) {
+    if (Provider.of<Exams>(context).data.isEmpty) {
+      return Provider.of<Exams>(context, listen: false).fetchExams();
+    }
+
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
-    Future<void> getProfile() {
-      final profile = Provider.of<Profile>(context);
-
-      if (profile.data == null) {
-        return profile.getProfile();
-      }
-
-      return Future.value();
-    }
-
-    Future<void> getExams() {
-      final exams = Provider.of<Exams>(context);
-
-      if (exams.data.isEmpty) {
-        return exams.fetchExams();
-      }
-
-      return Future.value();
-    }
-
     return Scaffold(
       body:
           Consumer2<Profile, Exams>(builder: (context, profile, exams, child) {
@@ -49,7 +45,7 @@ class Home extends StatelessWidget {
               SizedBox(
                 height: 58,
                 child: FutureBuilder(
-                  future: getProfile(),
+                  future: getProfile(context),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return SkeletonParagraph(
@@ -94,23 +90,49 @@ class Home extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               FutureBuilder(
-                  future: getExams(),
+                  future: getExams(context),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
-                      return SkeletonParagraph(
-                        style: const SkeletonParagraphStyle(
-                          lineStyle: SkeletonLineStyle(
-                            height: 11,
-                            randomLength: true,
-                          ),
-                          lines: 3,
-                          spacing: 2.5,
+                      return SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            for (int i = 0; i < 5; i++)
+                              Column(
+                                children: const [
+                                  ListTile(
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(16),
+                                      ),
+                                    ),
+                                    tileColor: Colors.white,
+                                    title: SkeletonLine(
+                                      style: SkeletonLineStyle(
+                                        height: 16,
+                                        randomLength: true,
+                                      ),
+                                    ),
+                                    subtitle: SkeletonLine(
+                                      style: SkeletonLineStyle(
+                                        height: 12,
+                                        randomLength: true,
+                                      ),
+                                    ),
+                                    trailing: ElevatedButton(
+                                      onPressed: null,
+                                      child: Text('Mulai'),
+                                    ),
+                                  ),
+                                  SizedBox(height: 8)
+                                ],
+                              ),
+                          ],
                         ),
                       );
                     }
                     if (snapshot.hasError) {
                       return Text(
-                        'Error',
+                        snapshot.error.toString(),
                         style: Theme.of(context).textTheme.titleLarge,
                       );
                     } else {
