@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import '../screens/evaluasi.dart';
 import '../screens/home.dart';
@@ -28,6 +29,12 @@ class _BottomNavState extends State<BottomNav> {
       'screen': const ProfileScreen(),
     },
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    initializeDateFormatting('id');
+  }
 
   int _selectedScreenIndex = 0;
 

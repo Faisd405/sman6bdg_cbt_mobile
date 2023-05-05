@@ -12,8 +12,7 @@ class Evaluasi extends StatelessWidget {
     return Scaffold(
       body: Center(
         child: TextButton(
-          onPressed: () =>
-              Provider.of<Auth>(context, listen: false).logout(context),
+          onPressed: () => Provider.of<Auth>(context, listen: false).logout(),
           child: const Text('Logout'),
         ),
       ),

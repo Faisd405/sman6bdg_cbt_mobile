@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../navigations/bottom_nav.dart';
 
 import '../model/http_exception.dart';
 import '../providers/auth.dart';
@@ -39,11 +38,6 @@ class _LoginScreenState extends State<LoginScreen>
     try {
       await Provider.of<Auth>(context, listen: false)
           .login(_usernameController.text, _passwordController.text);
-
-      if (context.mounted) {
-        Navigator.of(context)
-            .pushNamedAndRemoveUntil(BottomNav.routeName, (route) => false);
-      }
     } on HttpException catch (e) {
       scaffold.showSnackBar(
         SnackBar(

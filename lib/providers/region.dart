@@ -17,8 +17,9 @@ class Region {
 
 class Regions with ChangeNotifier {
   final String? _token;
+  final void Function()? _resetToken;
 
-  Regions(this._token);
+  Regions(this._token, this._resetToken);
 
   List<Region>? _provinces = [];
   List<Region>? _regencies = [];
@@ -52,6 +53,12 @@ class Regions with ChangeNotifier {
       final responseData = jsonDecode(response.body);
 
       if (responseData['success'] == false && response.statusCode != 200) {
+        throw HttpException(responseData['message']);
+      }
+
+      if (responseData['success'] == false && response.statusCode == 401) {
+        _resetToken!();
+
         throw HttpException(responseData['message']);
       }
 
@@ -94,6 +101,12 @@ class Regions with ChangeNotifier {
       );
 
       final responseData = jsonDecode(response.body);
+
+      if (responseData['success'] == false && response.statusCode == 401) {
+        _resetToken!();
+
+        throw HttpException(responseData['message']);
+      }
 
       if (responseData['success'] == false && response.statusCode != 200) {
         throw HttpException(responseData['message']);
@@ -138,6 +151,12 @@ class Regions with ChangeNotifier {
       );
 
       final responseData = jsonDecode(response.body);
+
+      if (responseData['success'] == false && response.statusCode == 401) {
+        _resetToken!();
+
+        throw HttpException(responseData['message']);
+      }
 
       if (responseData['success'] == false && response.statusCode != 200) {
         throw HttpException(responseData['message']);

@@ -54,33 +54,45 @@ class Auth with ChangeNotifier {
     }
   }
 
-  Future<void> tryAutoLogin() async {
+  Future<bool> tryAutoLogin() async {
     final prefs = await SharedPreferences.getInstance();
 
-    if (!prefs.containsKey('userData')) return;
+    if (!prefs.containsKey('userData')) return false;
 
     final userData =
         jsonDecode(prefs.getString('userData')!) as Map<String, dynamic>;
 
     _token = userData['token'];
 
+    if (token == null) return false;
+
     notifyListeners();
+
+    return true;
   }
 
   Future<void> login(String username, String password) async {
     return _authenticate(username, password);
   }
 
-  void logout(BuildContext context) async {
+  void logout() async {
     final prefs = await SharedPreferences.getInstance();
 
     _token = null;
 
     prefs.remove('userData');
 
-    if (context.mounted) {
-      Navigator.of(context).pushReplacementNamed('/');
-    }
+    notifyListeners();
+  }
+
+  void resetToken() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    _token = null;
+    final userData = jsonEncode({
+      'token': _token,
+    });
+
+    prefs.setString('userData', userData);
 
     notifyListeners();
   }
