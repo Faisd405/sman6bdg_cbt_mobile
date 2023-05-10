@@ -21,7 +21,7 @@ class Auth with ChangeNotifier {
   }
 
   Future<void> _authenticate(String username, String password) async {
-    final url = Uri.parse('${dotenv.env['API_URL']}/auth/login/student');
+    final url = Uri.parse('${dotenv.env['API_URL']}/api/auth/login/student');
 
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
