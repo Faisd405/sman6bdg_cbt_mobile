@@ -90,8 +90,10 @@ class ProfileEditAvatar extends StatelessWidget {
                 color: Theme.of(context).colorScheme.primary,
                 child: InkWell(
                   onTap: () => showModalBottomSheet(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(16),
+                      ),
                     ),
                     context: context,
                     builder: (context) => Container(
