@@ -85,6 +85,11 @@ class Profile with ChangeNotifier {
     return _data;
   }
 
+  void resetProfile() {
+    _data = null;
+    notifyListeners();
+  }
+
   Future<void> getProfile([refresh = false]) async {
     if (token == null) return;
 
@@ -102,6 +107,7 @@ class Profile with ChangeNotifier {
 
       if (responseData['success'] == false && response.statusCode == 401) {
         _resetToken!();
+        resetProfile();
 
         throw HttpException(responseData['message']);
       }
@@ -193,6 +199,7 @@ class Profile with ChangeNotifier {
 
       if (responseData['success'] == false && response.statusCode == 401) {
         _resetToken!();
+        resetProfile();
 
         throw HttpException(responseData['message']);
       }

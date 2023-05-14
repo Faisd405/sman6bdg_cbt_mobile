@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:sman6bdg_cbt_mobile/providers/exams.dart';
 
 import '../providers/auth.dart';
 import '../providers/profile.dart';
@@ -147,9 +148,14 @@ class ProfileScreen extends StatelessWidget {
                           SizedBox(
                             width: double.infinity,
                             child: ElevatedButton.icon(
-                              onPressed: () =>
-                                  Provider.of<Auth>(context, listen: false)
-                                      .logout(),
+                              onPressed: () {
+                                Provider.of<Auth>(context, listen: false)
+                                    .logout();
+                                Provider.of<Profile>(context, listen: false)
+                                    .resetProfile();
+                                Provider.of<Exams>(context, listen: false)
+                                    .resetExam();
+                              },
                               icon: const Icon(Icons.logout_rounded),
                               label: Container(
                                 margin: const EdgeInsets.only(left: 16),
