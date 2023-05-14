@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sman6bdg_cbt_mobile/providers/exam.dart';
-import 'package:sman6bdg_cbt_mobile/providers/exams.dart';
+
+import '../providers/exam.dart';
+import '../providers/exams.dart';
 
 class ExamQA extends StatefulWidget {
   final int number;

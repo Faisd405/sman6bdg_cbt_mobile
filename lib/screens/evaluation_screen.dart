@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sman6bdg_cbt_mobile/screens/evaluation_other.dart';
 
 import 'evaluation_main.dart';
+import 'evaluation_other.dart';
 
 class Evaluation extends StatefulWidget {
   static const String routeName = '/evaluation';

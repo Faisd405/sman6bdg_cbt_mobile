@@ -1,13 +1,14 @@
 import 'dart:async';
 import 'dart:developer' as developer;
+import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_windowmanager/flutter_windowmanager.dart';
+import 'package:keep_screen_on/keep_screen_on.dart';
 import 'package:provider/provider.dart';
 import 'package:quiver/async.dart';
-import 'package:wakelock/wakelock.dart';
 
 import '../model/exams_args.dart';
 import '../providers/exam.dart';
@@ -194,10 +195,12 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _addFlags() async {
+    if (!Platform.isAndroid) return;
     await FlutterWindowManager.addFlags(FlutterWindowManager.FLAG_SECURE);
   }
 
   Future<void> _clearFlags() async {
+    if (!Platform.isAndroid) return;
     await FlutterWindowManager.clearFlags(FlutterWindowManager.FLAG_SECURE);
   }
 
@@ -205,7 +208,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    Wakelock.enable();
+    KeepScreenOn.turnOn();
     _addFlags();
     initConnectivity();
 
@@ -247,7 +250,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
   void dispose() {
     _timerSub.cancel();
     WidgetsBinding.instance.removeObserver(this);
-    Wakelock.disable();
+    KeepScreenOn.turnOff();
     _clearFlags();
     _connectivitySubscription.cancel();
     super.dispose();

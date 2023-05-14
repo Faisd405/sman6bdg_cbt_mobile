@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletons/skeletons.dart';
-import 'package:sman6bdg_cbt_mobile/providers/exam.dart';
-import 'package:sman6bdg_cbt_mobile/utils/show_confirmation.dart';
-import 'package:sman6bdg_cbt_mobile/utils/start_exam_dialog.dart';
 
+import '../providers/exam.dart';
 import '../providers/exams.dart';
 import '../providers/profile.dart';
+import '../utils/show_confirmation.dart';
+import '../utils/start_exam_dialog.dart';
 import '../widgets/greeting.dart';
 
 class Home extends StatelessWidget {
