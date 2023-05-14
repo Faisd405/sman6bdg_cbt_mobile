@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
-import '../screens/evaluasi.dart';
+import '../screens/evaluation_screen.dart';
 import '../screens/home.dart';
 import '../screens/profile_screen.dart';
 
@@ -22,7 +22,7 @@ class _BottomNavState extends State<BottomNav> {
     },
     {
       'title': 'Evaluasi',
-      'screen': const Evaluasi(),
+      'screen': const Evaluation(),
     },
     {
       'title': 'Profil',

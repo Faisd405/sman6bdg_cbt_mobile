@@ -7,6 +7,7 @@ import 'providers/auth.dart';
 import 'providers/exams.dart';
 import 'providers/profile.dart';
 import 'providers/region.dart';
+import 'screens/exam_screen.dart';
 import 'screens/home.dart';
 import 'screens/landing_page.dart';
 import 'screens/login_screen.dart';
@@ -43,9 +44,9 @@ class MyApp extends StatelessWidget {
               Regions(auth.token, auth.resetToken),
         ),
         ChangeNotifierProxyProvider<Auth, Exams>(
-          create: (context) => Exams(null, []),
+          create: (context) => Exams(null, [], null),
           update: (context, auth, previous) =>
-              Exams(auth.token, previous?.data ?? []),
+              Exams(auth.token, previous?.data ?? [], auth.resetToken),
         )
       ],
       child: Consumer<Auth>(
@@ -71,7 +72,9 @@ class MyApp extends StatelessWidget {
             SplashScreen.routeName: (context) => const SplashScreen(),
             LandingPage.routeName: (context) => const LandingPage(),
             LoginScreen.routeName: (context) => const LoginScreen(),
-            ProfileEditScreen.rounteName: (context) => const ProfileEditScreen()
+            ProfileEditScreen.rounteName: (context) =>
+                const ProfileEditScreen(),
+            ExamScreen.routeName: (context) => const ExamScreen(),
           },
         ),
       ),
