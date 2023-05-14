@@ -38,7 +38,7 @@ class Regions with ChangeNotifier {
   }
 
   Future<void> getProvinces() async {
-    final url = Uri.parse('${dotenv.env['API_URL']}/regional/provinces');
+    final url = Uri.parse('${dotenv.env['API_URL']}/api/regional/provinces');
 
     if (_token == null) return;
 
@@ -82,7 +82,8 @@ class Regions with ChangeNotifier {
   }
 
   Future<void> getRegencies(String? id) async {
-    final url = Uri.parse('${dotenv.env['API_URL']}/regional/regencies/$id');
+    final url =
+        Uri.parse('${dotenv.env['API_URL']}/api/regional/regencies/$id');
 
     if (_token == null) return;
 
@@ -132,7 +133,8 @@ class Regions with ChangeNotifier {
   }
 
   Future<void> getDistricts(String? id) async {
-    final url = Uri.parse('${dotenv.env['API_URL']}/regional/districts/$id');
+    final url =
+        Uri.parse('${dotenv.env['API_URL']}/api/regional/districts/$id');
 
     if (_token == null) return;
 

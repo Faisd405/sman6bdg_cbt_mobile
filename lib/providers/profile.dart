@@ -85,10 +85,15 @@ class Profile with ChangeNotifier {
     return _data;
   }
 
+  void resetProfile() {
+    _data = null;
+    notifyListeners();
+  }
+
   Future<void> getProfile([refresh = false]) async {
     if (token == null) return;
 
-    final url = Uri.parse('${dotenv.env['API_URL']}/auth/me');
+    final url = Uri.parse('${dotenv.env['API_URL']}/api/auth/me');
 
     try {
       final response = await http.get(
@@ -102,6 +107,7 @@ class Profile with ChangeNotifier {
 
       if (responseData['success'] == false && response.statusCode == 401) {
         _resetToken!();
+        resetProfile();
 
         throw HttpException(responseData['message']);
       }
@@ -139,7 +145,7 @@ class Profile with ChangeNotifier {
   }
 
   Future<void> updateProfile(String id, ProfileData profileData) async {
-    final url = Uri.parse('${dotenv.env['API_URL']}/users/$id');
+    final url = Uri.parse('${dotenv.env['API_URL']}/api/users/$id');
 
     try {
       http.MultipartRequest request = http.MultipartRequest('POST', url);
@@ -193,6 +199,7 @@ class Profile with ChangeNotifier {
 
       if (responseData['success'] == false && response.statusCode == 401) {
         _resetToken!();
+        resetProfile();
 
         throw HttpException(responseData['message']);
       }

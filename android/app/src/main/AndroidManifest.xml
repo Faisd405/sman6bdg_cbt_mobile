@@ -19,7 +19,9 @@
     <application
         android:label="sman6bdg_cbt_mobile"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:resizeableActivity="false">
+        
         <activity
             android:name=".MainActivity"
             android:exported="true"
