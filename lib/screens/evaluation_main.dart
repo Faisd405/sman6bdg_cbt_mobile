@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:sman6bdg_cbt_mobile/utils/on_refresh.dart';
 
 import '../providers/exams.dart';
 import '../widgets/exam_list_data.dart';
@@ -43,9 +44,14 @@ class _EvaluationMainState extends State<EvaluationMain> {
           }
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: ExamListData(
-              data: exams.examsData,
-              startExam: exams.startExam,
+            child: RefreshIndicator(
+              onRefresh: () => onRefresh(context, () {
+                exams.fetchExams();
+              }),
+              child: ExamListData(
+                data: exams.examsData,
+                startExam: exams.startExam,
+              ),
             ),
           );
         },

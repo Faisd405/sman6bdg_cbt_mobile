@@ -14,7 +14,8 @@ class ExamListData extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      physics: const BouncingScrollPhysics(),
+      physics:
+          const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       itemCount: data.length,
       itemBuilder: (context, index) => Card(
         shape: RoundedRectangleBorder(
