@@ -41,6 +41,11 @@ class ProfileAvatar extends StatelessWidget {
                           ? Image.network(
                               _imageUrl!,
                               fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  Image.asset(
+                                'assets/images/avatar.png',
+                                fit: BoxFit.cover,
+                              ),
                             )
                           : Image.asset(
                               'assets/images/avatar.png',
