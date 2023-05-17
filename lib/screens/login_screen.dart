@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../model/http_exception.dart';
 import '../providers/auth.dart';
-import '../widgets/appbar_leading.dart';
 
 class LoginScreen extends StatefulWidget {
   static const String routeName = '/login';
@@ -62,7 +61,6 @@ class _LoginScreenState extends State<LoginScreen>
 
     return Scaffold(
       appBar: AppBar(
-        leading: const AppBarLeading(),
         title: const Text('Login'),
       ),
       body: SingleChildScrollView(
