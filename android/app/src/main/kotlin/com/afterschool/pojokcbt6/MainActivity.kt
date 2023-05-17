@@ -1,4 +1,4 @@
-package com.example.sman6bdg_cbt_mobile
+package com.afterschool.pojokcbt6
 
 import io.flutter.embedding.android.FlutterActivity
 
