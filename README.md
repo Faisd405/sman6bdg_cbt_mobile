@@ -1,16 +1,48 @@
-# sman6bdg_cbt_mobile
+# 📝 Pojok Penilaian 6
 
-A new Flutter project.
+Is a Computer-based Testing aplication for SMA Negeri 6 Bandung.
 
-## Getting Started
+## Download
 
-This project is a starting point for a Flutter application.
+Get the app from [releases page](https://github.com/aftrschool/sman6bdg_cbt_mobile/releases)
 
-A few resources to get you started if this is your first Flutter project:
+## Development Setup
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+### Requirements
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- [Flutter SDK](https://flutter.dev/docs/get-started/install)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/aftrschool/sman6bdg_cbt_mobile.git
+```
+
+### 2. Install dependencies
+
+```bash
+flutter pub get
+```
+
+### 3. Run the app
+
+```bash
+cd ./sman6bdg_cbt_mobile
+flutter run
+```
+
+or you can run it from your IDE with [flutter extension installed.](https://marketplace.visualstudio.com/items?itemName=Dart-Code.flutter)
+
+## Build the app
+
+### Android
+
+```bash
+flutter build apk
+```
+
+### iOS
+
+```bash
+flutter build ios
+```
