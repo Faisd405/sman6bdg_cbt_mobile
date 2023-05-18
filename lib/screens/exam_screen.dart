@@ -111,7 +111,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
         ),
       );
 
-      await exams.submitExam(int.parse(_questions!.first.pivot.examId));
+      await exams.submitExam(_questions!.first.pivot.examId);
 
       exams.resetExam();
 
@@ -146,7 +146,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
     final Exams exams = Provider.of<Exams>(context, listen: false);
 
     await exams.blockExam(
-      int.parse(_questions!.first.pivot.examId),
+      _questions!.first.pivot.examId,
       'Keluar dari aplikasi',
     );
 

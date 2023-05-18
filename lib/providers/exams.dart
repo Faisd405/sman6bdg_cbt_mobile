@@ -23,11 +23,11 @@ class Exams with ChangeNotifier {
   }
 
   List<Exam> get tryoutsData {
-    return [...data.where((exam) => exam.categoryExamId == '1')];
+    return [...data.where((exam) => exam.categoryExamId == 1)];
   }
 
   List<Exam> get examsData {
-    return [...data.where((exam) => exam.categoryExamId == '2')];
+    return [...data.where((exam) => exam.categoryExamId == 2)];
   }
 
   List<QuestionAnswer> get questionAnswers {

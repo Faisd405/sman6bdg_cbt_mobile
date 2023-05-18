@@ -97,7 +97,7 @@ class _ExamQAState extends State<ExamQA> {
 
                 try {
                   await Provider.of<Exams>(context, listen: false).setAnswer(
-                    int.parse(widget.data.pivot.examId),
+                    widget.data.pivot.examId,
                     widget.data.id,
                     value,
                   );
