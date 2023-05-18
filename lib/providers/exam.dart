@@ -1,11 +1,11 @@
 class Exam {
   final int id;
-  final String subjectId;
-  final String categoryExamId;
+  final int subjectId;
+  final int categoryExamId;
   final String name;
   final String startAt;
   final String endAt;
-  final String duration;
+  final int duration;
   final String createdAt;
   final String updatedAt;
   final Status status;
@@ -48,7 +48,7 @@ class Exam {
 
 class Subject {
   final int id;
-  final String teacherId;
+  final int teacherId;
   final String name;
   final String createdAt;
   final String updatedAt;
@@ -74,7 +74,7 @@ class Subject {
 
 class Question {
   final int id;
-  final String subjectId;
+  final int subjectId;
   final List<String>? images;
   final String question;
   final List<String> options;
@@ -105,8 +105,8 @@ class Question {
 }
 
 class Pivot {
-  final String examId;
-  final String questionId;
+  final int examId;
+  final int questionId;
 
   Pivot({required this.examId, required this.questionId});
 
