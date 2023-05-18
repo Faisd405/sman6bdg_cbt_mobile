@@ -19,25 +19,29 @@ Future<void> startExamDialog(
         ),
       ),
       context: context,
-      builder: (context) => Container(
-        height: MediaQuery.of(context).size.height * 0.15,
-        padding: const EdgeInsets.all(32),
-        child: Row(
-          children: [
-            const SizedBox(
-              width: 24,
-              height: 24,
-              child: CircularProgressIndicator(
-                strokeWidth: 3,
-              ),
+      builder: (context) => Wrap(
+        children: [
+          Container(
+            height: MediaQuery.of(context).size.height * 0.15,
+            padding: const EdgeInsets.all(32),
+            child: Row(
+              children: [
+                const SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 3,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Text(
+                  'Loading',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ],
             ),
-            const SizedBox(width: 16),
-            Text(
-              'Loading',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
     await startExam(exams[currentExam].id);
