@@ -158,7 +158,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
   }
 
   void _startAppTimer() {
-    const inactiveDuration = Duration(seconds: 10);
+    const inactiveDuration = Duration(seconds: 5);
     _appTimer = Timer(inactiveDuration, () {
       if (!_isAppActive) {
         _blockExam();

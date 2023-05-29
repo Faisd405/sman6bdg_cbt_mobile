@@ -126,16 +126,21 @@ class Profile with ChangeNotifier {
             'Nomor telepon belum diisi',
         address: responseData['data']['user']['profile']['address'],
         postalCode: responseData['data']['user']['profile']['postal_code'],
-        province: responseData['data']['user']['profile']['province']?['name'],
+        province:
+            responseData['data']['user']['profile']['province']?['name'] ?? '',
         provinceId:
             responseData['data']['user']['profile']['province']?['id'] ?? 0,
-        regency: responseData['data']['user']['profile']['regency']?['name'],
-        regencyId: responseData['data']['user']['profile']['regency']?['id'],
-        district: responseData['data']['user']['profile']['district']?['name'],
-        districtId: responseData['data']['user']['profile']['district']?['id'],
-        classroom: responseData['data']['user']['main_class']['name'] ??
+        regency:
+            responseData['data']['user']['profile']['regency']?['name'] ?? '',
+        regencyId:
+            responseData['data']['user']['profile']['regency']?['id'] ?? 0,
+        district:
+            responseData['data']['user']['profile']['district']?['name'] ?? '',
+        districtId:
+            responseData['data']['user']['profile']['district']?['id'] ?? 0,
+        classroom: responseData['data']['user']['main_class']?['name'] ??
             'Belum Masuk Kelas',
-        classroomId: responseData['data']['user']['main_class']['id'],
+        classroomId: responseData['data']['user']['main_class']?['id'] ?? 0,
       );
 
       notifyListeners();

@@ -78,7 +78,7 @@ class Home extends StatelessWidget {
                         }
                         if (snapshot.hasError) {
                           return Text(
-                            'Error',
+                            snapshot.error.toString(),
                             style: Theme.of(context).textTheme.titleLarge,
                           );
                         } else {
