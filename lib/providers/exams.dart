@@ -85,7 +85,10 @@ class Exams with ChangeNotifier {
         throw HttpException(responseData['message']);
       }
 
-      final extractedData = responseData['data']['data']['data'];
+      final extractedData =
+          responseData['data']['data']['data'] as List<dynamic>;
+
+      if (extractedData.isEmpty) return;
 
       final List<Exam> loadedExams = [];
 
